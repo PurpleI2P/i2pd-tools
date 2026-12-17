@@ -185,6 +185,15 @@ Generate authentication string to register an alias address for existing domain 
 
 Send output of auth_string to http://reg.i2p/add and http://stats.i2p/i2p/addkey.html
 
+### regchangedest
+
+Generate authentication string to replace the destination for existing domain on reg.i2p and stats.i2p
+
+    ./regchangedest domain-oldkeys.dat domain-newkeys.i2p domain > auth_string.txt
+    cat auth_string.txt
+
+Send output of auth_string to http://reg.i2p/add and http://stats.i2p/i2p/addkey.html
+
 ### x25519
 
 Generate key pair with output in base64 encoding. Now the x25519 keys are used for authentication with an encrypted LeaseSet.

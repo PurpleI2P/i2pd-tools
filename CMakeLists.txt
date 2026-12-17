@@ -403,19 +403,22 @@ set(TOOLS
     b33offlinekeys
     b33address
     regaddralias
+    regchangedest
     x25519
     verifyhost
     autoconf_i2pd
 )
 
 foreach(tool IN LISTS TOOLS)
-    add_executable(${tool} ${I2PD_TOOLS_DIR}/${tool}.cpp)
+    if(tool STREQUAL "regaddralias" OR tool STREQUAL "regchangedest")
+        add_executable(${tool}
+            ${I2PD_TOOLS_DIR}/${tool}.cpp
+            ${I2PD_TOOLS_DIR}/regaddr_action.cpp
+        )
+    else()
+        add_executable(${tool} ${I2PD_TOOLS_DIR}/${tool}.cpp)
+    endif()
+
     add_dependencies(${tool} libi2pd)
-
     target_link_libraries(${tool} libi2pd libi2pdclient libi2pdlang ${Boost_LIBRARIES} OpenSSL::SSL OpenSSL::Crypto ${MINIUPNPC_LIBRARY} ZLIB::ZLIB Threads::Threads ${MINGW_EXTRA} ${DL_LIB} ${CMAKE_REQUIRED_LIBRARIES})
-
-    # routerinfo and famtool want -latomic on Linux/FreeBSD
-    #if((IS_LINUX OR IS_FREEBSD) AND (${tool} STREQUAL "routerinfo" OR ${tool} STREQUAL "famtool"))
-    #    target_link_libraries(${tool} atomic)
-    #endif()
 endforeach()

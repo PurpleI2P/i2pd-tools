@@ -13,6 +13,7 @@ famtool
 i2pbase64
 regaddr
 regaddralias
+regchangedest
 routerinfo
 vain
 b33address
