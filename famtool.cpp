@@ -37,7 +37,7 @@ static void printhelp(const std::string & name)
 static std::shared_ptr<Verifier> LoadCertificate (const std::string& filename)
 {
 	std::shared_ptr<Verifier> verifier;
-	SSL_CTX * ctx = SSL_CTX_new (TLSv1_method ());
+	SSL_CTX * ctx = SSL_CTX_new (TLS_method ());
 	int ret = SSL_CTX_use_certificate_file (ctx, filename.c_str (), SSL_FILETYPE_PEM); 
 	if (ret)
 	{
@@ -89,7 +89,7 @@ static std::shared_ptr<Verifier> LoadCertificate (const std::string& filename)
 
 static bool CreateFamilySignature (const std::string& family, const IdentHash& ident, const std::string & filename, std::string & sig)
 {
-	SSL_CTX * ctx = SSL_CTX_new (TLSv1_method ());
+	SSL_CTX * ctx = SSL_CTX_new (TLS_method ());
 	int ret = SSL_CTX_use_PrivateKey_file (ctx, filename.c_str (), SSL_FILETYPE_PEM); 
 	if (ret)
 	{
