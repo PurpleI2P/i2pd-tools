@@ -252,7 +252,8 @@ int main(int argc, char * argv[])
 
 		X509_set_pubkey(x, ev_k);
 
-		X509_NAME * name = X509_get_subject_name(x);
+    X509_NAME * name = X509_NAME_new();
+    assert(name);
 		X509_NAME_add_entry_by_txt(name,"C", MBSTRING_ASC, (unsigned char *) "XX", -1, -1, 0);
 		X509_NAME_add_entry_by_txt(name,"ST", MBSTRING_ASC, (unsigned char *) "XX", -1, -1, 0);
 		X509_NAME_add_entry_by_txt(name,"L", MBSTRING_ASC, (unsigned char *) "XX", -1, -1, 0);
@@ -260,7 +261,9 @@ int main(int argc, char * argv[])
 
 		X509_NAME_add_entry_by_txt(name,"OU", MBSTRING_ASC, (unsigned char *) "family", -1, -1, 0);
 		X509_NAME_add_entry_by_txt(name,"CN", MBSTRING_ASC, (unsigned char *) cn.c_str(), -1, -1, 0);
-		X509_set_issuer_name(x,name);
+    X509_set_subject_name(x,name);
+    X509_set_issuer_name(x,name);
+    X509_NAME_free(name);    
 
 		if(verbose) std::cout << "signing cert" << std::endl;
 		assert(X509_sign(x, ev_k, EVP_sha256()));
